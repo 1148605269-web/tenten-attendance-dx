@@ -8,7 +8,7 @@ import {
   Upload,
   Users,
   CalendarDays,
-  Sprout
+  Citrus
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -22,8 +22,8 @@ const navItems = [
   },
   {
     href: "/upload",
-    labelJa: "CSVアップロード",
-    labelZh: "CSV上传",
+    labelJa: "CSV / Excel Upload",
+    labelZh: "データ取込",
     icon: Upload
   },
   {
@@ -46,22 +46,46 @@ const navItems = [
   }
 ];
 
-function NavLink({ item }: { item: (typeof navItems)[number] }) {
+function NavLink({
+  item,
+  tone = "dark"
+}: {
+  item: (typeof navItems)[number];
+  tone?: "dark" | "light";
+}) {
   const pathname = usePathname();
   const isActive = pathname === item.href;
   const Icon = item.icon;
+  const isDark = tone === "dark";
 
   return (
     <Link
       href={item.href}
       className={cn(
-        "flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition",
-        isActive
-          ? "bg-emerald-50 text-brand-leaf"
-          : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+        "group flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition",
+        isDark
+          ? isActive
+            ? "bg-white/10 text-white shadow-sm ring-1 ring-white/10"
+            : "text-emerald-50/80 hover:bg-white/10 hover:text-white"
+          : isActive
+            ? "bg-emerald-50 text-brand-forest ring-1 ring-emerald-100"
+            : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
       )}
     >
-      <Icon className="h-4 w-4" aria-hidden="true" />
+      <span
+        className={cn(
+          "grid h-8 w-8 place-items-center rounded-md transition",
+          isDark
+            ? isActive
+              ? "bg-brand-citrus text-white"
+              : "bg-white/5 text-emerald-50/80 group-hover:bg-white/10 group-hover:text-white"
+            : isActive
+              ? "bg-brand-forest text-white"
+              : "bg-slate-100 text-slate-500 group-hover:bg-emerald-50 group-hover:text-brand-forest"
+        )}
+      >
+        <Icon className="h-4 w-4" aria-hidden="true" />
+      </span>
       <span className="min-w-0">
         <span className="block truncate">{item.labelJa}</span>
         <span className="block truncate text-xs font-normal opacity-70">
@@ -75,27 +99,32 @@ function NavLink({ item }: { item: (typeof navItems)[number] }) {
 export function Sidebar() {
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 bg-white md:flex md:flex-col">
-        <div className="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
-          <div className="grid h-9 w-9 place-items-center rounded-md bg-emerald-50 text-brand-leaf">
-            <Sprout className="h-5 w-5" aria-hidden="true" />
+      <aside className="fixed inset-y-0 left-0 hidden w-64 bg-brand-forest text-white shadow-nav md:flex md:flex-col">
+        <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
+          <div className="grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-brand-citrus ring-1 ring-white/15">
+            <Citrus className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-slate-950">天天鲜果</p>
-            <p className="truncate text-xs text-slate-500">勤怠チェックDX</p>
+            <p className="truncate text-sm font-semibold text-white">天天鲜果</p>
+            <p className="truncate text-xs text-emerald-50/70">勤怠チェックDX</p>
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
+        <nav className="flex flex-1 flex-col gap-1 px-3 py-5">
           {navItems.map((item) => (
-            <NavLink key={item.href} item={item} />
+            <NavLink key={item.href} item={item} tone="dark" />
           ))}
         </nav>
+
+        <div className="border-t border-white/10 px-5 py-4 text-xs leading-5 text-emerald-50/65">
+          <p className="font-medium text-emerald-50">Attendance DX</p>
+          <p>CSV / Excel対応・RLS保存</p>
+        </div>
       </aside>
 
       <nav className="sticky top-16 z-10 flex gap-2 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 md:hidden">
         {navItems.map((item) => (
-          <NavLink key={item.href} item={item} />
+          <NavLink key={item.href} item={item} tone="light" />
         ))}
       </nav>
     </>

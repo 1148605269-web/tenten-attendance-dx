@@ -48,10 +48,10 @@ export default function SettingsPage() {
         {rules.map((rule) => {
           const Icon = rule.icon;
           return (
-            <Card key={rule.titleJa}>
+            <Card key={rule.titleJa} className="overflow-hidden">
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 place-items-center rounded-md bg-emerald-50 text-brand-leaf">
+                  <div className="grid h-11 w-11 place-items-center rounded-lg bg-emerald-50 text-brand-leaf ring-1 ring-emerald-100">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
@@ -70,7 +70,9 @@ export default function SettingsPage() {
                     <span className="w-24 text-sm text-slate-500">{rule.unit}</span>
                   </div>
                 </label>
-                <p className="text-sm leading-6 text-slate-600">{rule.detail}</p>
+                <p className="rounded-md bg-slate-50 px-3 py-2 text-sm leading-6 text-slate-600">
+                  {rule.detail}
+                </p>
               </CardContent>
             </Card>
           );

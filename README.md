@@ -10,8 +10,9 @@
 
 ## Demo
 
-- Live Demo: 準備中
-- Test Account: 準備中
+- Repository: https://github.com/1148605269-web/tenten-attendance-dx
+- Live Demo: https://tenten-attendance-dx.vercel.app
+- Test Account: 面接時に共有します
 
 ※ デモ環境では個人情報や実データを入力しないでください。
 

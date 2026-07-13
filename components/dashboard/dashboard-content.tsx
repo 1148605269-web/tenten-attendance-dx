@@ -20,10 +20,10 @@ import type { AttendanceCheckResult } from "@/types/attendance";
 
 const iconMap = [Users, AlertTriangle, UserCheck, Clock];
 const toneMap = {
-  green: "bg-emerald-50 text-emerald-700",
-  amber: "bg-amber-50 text-amber-700",
-  rose: "bg-rose-50 text-rose-700",
-  blue: "bg-sky-50 text-sky-700"
+  green: "bg-emerald-50 text-emerald-700 ring-emerald-100",
+  amber: "bg-amber-50 text-amber-700 ring-amber-100",
+  rose: "bg-rose-50 text-rose-700 ring-rose-100",
+  blue: "bg-sky-50 text-sky-700 ring-sky-100"
 };
 
 function buildMonthlyChart(records: AttendanceCheckResult[]): ChartPoint[] {
@@ -133,7 +133,7 @@ export function DashboardContent() {
 
   return (
     <>
-      <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-800 shadow-sm shadow-emerald-100/60">
         {source === "database"
           ? "Supabase DBからKPIを再計算しています / 正在根据数据库重新计算KPI"
           : isEmptyDb
@@ -144,7 +144,7 @@ export function DashboardContent() {
       </div>
 
       {error && source !== "database" ? (
-        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800 shadow-sm shadow-amber-100/60">
           {error}
         </div>
       ) : null}
@@ -153,19 +153,20 @@ export function DashboardContent() {
         {kpis.map((kpi, index) => {
           const Icon = iconMap[index];
           return (
-            <Card key={kpi.labelJa}>
-              <CardContent className="flex items-start justify-between gap-4">
+            <Card key={kpi.labelJa} className="overflow-hidden">
+              <CardContent className="relative flex items-start justify-between gap-4">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-forest via-brand-leaf to-brand-citrus" />
                 <div>
                   <p className="text-sm font-medium text-slate-500">
                     {kpi.labelJa}
                   </p>
                   <p className="text-xs text-slate-400">{kpi.labelZh}</p>
-                  <p className="mt-3 text-3xl font-semibold text-slate-950">
+                  <p className="mt-3 text-3xl font-semibold tracking-normal text-slate-950">
                     {kpi.value}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">{kpi.trend}</p>
                 </div>
-                <div className={`rounded-md p-2.5 ${toneMap[kpi.tone]}`}>
+                <div className={`rounded-lg p-2.5 ring-1 ring-inset ${toneMap[kpi.tone]}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
               </CardContent>

@@ -15,11 +15,16 @@ export function AppShell({ children, title, description }: AppShellProps) {
       <Sidebar />
       <div className="md:pl-64">
         <TopHeader />
-        <main className="px-4 py-6 md:px-6 lg:px-8">
+        <main className="px-4 py-7 md:px-7 lg:px-10">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-6">
-              <h1 className="text-2xl font-semibold text-slate-950">{title}</h1>
-              <p className="mt-1 max-w-3xl text-sm text-slate-500">
+            <div className="mb-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-leaf">
+                天天鲜果 勤怠チェックDX
+              </p>
+              <h1 className="mt-2 text-2xl font-semibold tracking-normal text-slate-950 md:text-3xl">
+                {title}
+              </h1>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">
                 {description}
               </p>
             </div>

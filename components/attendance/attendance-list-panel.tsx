@@ -81,7 +81,7 @@ export function AttendanceListPanel() {
 
   return (
     <>
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+      <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-800 shadow-sm shadow-emerald-100/60">
         {source === "database"
           ? "Supabase DBの勤怠データを表示しています / 正在显示数据库中的考勤数据"
           : isEmptyDb
@@ -92,12 +92,12 @@ export function AttendanceListPanel() {
       </div>
 
       {error && source !== "database" ? (
-        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-800 shadow-sm shadow-amber-100/60">
           {error}
         </div>
       ) : null}
 
-      <div className="mt-6 rounded-lg border border-slate-200 bg-white">
+      <div className="mt-6 rounded-lg border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
         <div className="border-b border-slate-100 px-5 py-4">
           <h2 className="text-base font-semibold text-slate-950">
             フィルター / 筛选
@@ -161,7 +161,7 @@ export function AttendanceListPanel() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-lg border border-slate-200 bg-white">
+      <div className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
         <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-base font-semibold text-slate-950">

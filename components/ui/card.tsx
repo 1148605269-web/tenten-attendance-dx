@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <section
       className={cn(
-        "rounded-lg border border-slate-200 bg-white shadow-sm",
+        "rounded-lg border border-slate-200/80 bg-white shadow-sm shadow-slate-200/60",
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ export function CardTitle({
 }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn("text-base font-semibold text-slate-950", className)}
+      className={cn("text-base font-semibold tracking-normal text-slate-950", className)}
       {...props}
     />
   );
@@ -43,7 +43,7 @@ export function CardDescription({
   ...props
 }: HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn("mt-1 text-sm text-slate-500", className)} {...props} />
+    <p className={cn("mt-1 text-sm leading-6 text-slate-500", className)} {...props} />
   );
 }
 

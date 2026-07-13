@@ -27,7 +27,7 @@ export function Th({
   return (
     <th
       className={cn(
-        "border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase tracking-normal text-slate-500",
+        "border-b border-slate-200 bg-slate-50/90 px-4 py-3 text-xs font-semibold uppercase tracking-normal text-slate-500",
         className
       )}
       {...props}
@@ -41,7 +41,10 @@ export function Td({
 }: TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("border-b border-slate-100 px-4 py-3 text-sm text-slate-700", className)}
+      className={cn(
+        "border-b border-slate-100 px-4 py-3 text-sm leading-6 text-slate-700",
+        className
+      )}
       {...props}
     />
   );

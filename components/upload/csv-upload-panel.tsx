@@ -96,7 +96,7 @@ export function CsvUploadPanel() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg border border-dashed border-emerald-300 bg-emerald-50/50 px-5 py-8 text-center">
+      <div className="rounded-lg border border-dashed border-emerald-300 bg-white px-5 py-8 text-center shadow-sm shadow-slate-200/70">
         <input
           ref={inputRef}
           type="file"
@@ -104,10 +104,10 @@ export function CsvUploadPanel() {
           className="hidden"
           onChange={handleChange}
         />
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-md bg-white text-brand-leaf shadow-sm">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-lg bg-emerald-50 text-brand-leaf ring-1 ring-emerald-100">
           <UploadCloud className="h-6 w-6" aria-hidden="true" />
         </div>
-        <p className="mt-4 text-base font-semibold text-slate-950">
+        <p className="mt-4 text-lg font-semibold text-slate-950">
           CSV / Excelファイルをアップロード
         </p>
         <p className="mt-1 text-sm text-slate-500">
@@ -130,7 +130,7 @@ export function CsvUploadPanel() {
       </div>
 
       {errors.length > 0 ? (
-        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 shadow-sm shadow-rose-100/60">
           <p className="text-sm font-semibold text-rose-700">
             エラー / 错误
           </p>
@@ -147,19 +147,19 @@ export function CsvUploadPanel() {
 
       {records.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/60">
             <p className="text-xs text-slate-500">読込件数 / 导入条数</p>
             <p className="mt-1 text-2xl font-semibold text-slate-950">
               {records.length}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/60">
             <p className="text-xs text-slate-500">異常件数 / 异常数</p>
             <p className="mt-1 text-2xl font-semibold text-amber-700">
               {anomalyCount}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm shadow-slate-200/60">
             <p className="text-xs text-slate-500">重大 / 高风险</p>
             <p className="mt-1 text-2xl font-semibold text-rose-700">
               {highCount}
@@ -169,13 +169,13 @@ export function CsvUploadPanel() {
       ) : null}
 
       {dbMessage ? (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">
+        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-600 shadow-sm shadow-slate-200/60">
           {dbMessage}
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-lg border border-slate-200">
-        <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm shadow-slate-200/70">
+        <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/80 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold text-slate-950">
               判定結果プレビュー / 判定结果预览
