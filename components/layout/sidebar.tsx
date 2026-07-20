@@ -8,7 +8,9 @@ import {
   Upload,
   Users,
   CalendarDays,
-  Citrus
+  Citrus,
+  FileSpreadsheet,
+  JapaneseYen
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -28,15 +30,33 @@ const navItems = [
   },
   {
     href: "/attendance",
-    labelJa: "勤怠一覧",
-    labelZh: "考勤列表",
+    labelJa: "勤怠入力",
+    labelZh: "考勤录入",
     icon: CalendarDays
+  },
+  {
+    href: "/attendance/imported",
+    labelJa: "取込記録",
+    labelZh: "导入记录",
+    icon: Upload
   },
   {
     href: "/employees",
     labelJa: "従業員",
     labelZh: "员工",
     icon: Users
+  },
+  {
+    href: "/payroll",
+    labelJa: "月次給与",
+    labelZh: "月度工资",
+    icon: JapaneseYen
+  },
+  {
+    href: "/reports/annual",
+    labelJa: "年間レポート",
+    labelZh: "年度报表",
+    icon: FileSpreadsheet
   },
   {
     href: "/settings",

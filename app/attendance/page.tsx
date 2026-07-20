@@ -1,13 +1,13 @@
-import { AttendanceListPanel } from "@/components/attendance/attendance-list-panel";
+import { MonthlyAttendancePanel } from "@/components/attendance-entry/monthly-attendance-panel";
 import { AppShell } from "@/components/layout/app-shell";
 
 export default function AttendancePage() {
   return (
     <AppShell
-      title="勤怠一覧"
-      description="CSVから取り込んだ勤怠データを確認 / 查看导入后的考勤数据"
+      title="考勤录入 / 勤怠入力"
+      description="按员工逐日录入纸质打卡时间 / 従業員ごとにタイムカードを入力"
     >
-      <AttendanceListPanel />
+      <MonthlyAttendancePanel />
     </AppShell>
   );
 }
