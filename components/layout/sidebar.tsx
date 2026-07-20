@@ -116,10 +116,15 @@ function NavLink({
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ fixedDesktop = false }: { fixedDesktop?: boolean }) {
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 hidden w-64 bg-brand-forest text-white shadow-nav md:flex md:flex-col">
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 w-64 bg-brand-forest text-white shadow-nav",
+          fixedDesktop ? "flex flex-col" : "hidden md:flex md:flex-col"
+        )}
+      >
         <div className="flex h-16 items-center gap-3 border-b border-white/10 px-5">
           <div className="grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-brand-citrus ring-1 ring-white/15">
             <Citrus className="h-6 w-6" aria-hidden="true" />
@@ -142,7 +147,12 @@ export function Sidebar() {
         </div>
       </aside>
 
-      <nav className="sticky top-16 z-10 flex gap-2 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2 md:hidden">
+      <nav
+        className={cn(
+          "sticky top-16 z-10 gap-2 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2",
+          fixedDesktop ? "hidden" : "flex md:hidden"
+        )}
+      >
         {navItems.map((item) => (
           <NavLink key={item.href} item={item} tone="light" />
         ))}

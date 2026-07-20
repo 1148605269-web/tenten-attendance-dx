@@ -170,7 +170,7 @@ export function MonthlyAttendancePanel() {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[210px_minmax(0,1fr)] gap-4">
         <aside className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
           <div className="mb-3 flex items-center gap-2 border-b border-slate-100 pb-3">
             <Users className="h-4 w-4 text-emerald-700" />
@@ -184,8 +184,11 @@ export function MonthlyAttendancePanel() {
                 onClick={() => setSelectedEmployeeId(employee.id)}
                 className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition ${selectedEmployeeId === employee.id ? "bg-emerald-700 text-white" : "hover:bg-slate-100"}`}
               >
-                <span><span className="block font-medium">{employee.name}</span><span className="text-xs opacity-70">{employee.employeeId}</span></span>
-                <span className="flex items-center gap-1 text-xs">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate whitespace-nowrap font-medium" title={employee.name}>{employee.name}</span>
+                  <span className="block truncate whitespace-nowrap text-xs opacity-70" title={employee.employeeId}>{employee.employeeId}</span>
+                </span>
+                <span className="ml-2 flex shrink-0 items-center gap-1 text-xs">
                   {progress[employee.id] ?? 0}/{daysInMonth}
                   {(progress[employee.id] ?? 0) === daysInMonth && daysInMonth > 0 ? <Check className="h-4 w-4" /> : null}
                 </span>
@@ -197,8 +200,19 @@ export function MonthlyAttendancePanel() {
         <fieldset disabled={locked} className="min-w-0 border-0 p-0">
         <section className={`overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm ${locked ? "opacity-70" : ""}`}>
           <div className="overflow-x-auto">
-            <table className="min-w-[1100px] w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-600"><tr><th className="p-3 text-left">日期</th><th className="p-3 text-left">状态 / 区分</th><th className="p-3 text-left">工作时段 / 勤務時間帯</th><th className="p-3 text-left">休息</th><th className="p-3 text-left">实际工时</th><th className="p-3 text-left">计薪工时</th><th className="p-3 text-left">补录</th><th className="p-3 text-left">备注</th><th className="p-3"></th></tr></thead>
+            <table className="w-full min-w-[1120px] table-fixed text-sm">
+              <colgroup>
+                <col className="w-16" />
+                <col className="w-[140px]" />
+                <col className="w-[290px]" />
+                <col className="w-[90px]" />
+                <col className="w-[90px]" />
+                <col className="w-[110px]" />
+                <col className="w-16" />
+                <col className="w-[180px]" />
+                <col className="w-[92px]" />
+              </colgroup>
+              <thead className="bg-slate-50 text-xs text-slate-600"><tr><th className="p-3 text-left">日期</th><th className="p-3 text-left">状态 / 区分</th><th className="p-3 text-left">工作时段 / 勤務時間帯</th><th className="p-3 text-left">休息</th><th className="p-3 text-left">实际工时</th><th className="p-3 text-left">计薪工时</th><th className="p-3 text-left">补录</th><th className="p-3 text-left">备注</th><th className="sticky right-0 z-10 bg-slate-50 p-3 text-center shadow-[-6px_0_10px_-8px_rgba(15,23,42,0.45)]">操作</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? <tr><td colSpan={9} className="p-10 text-center text-slate-500">读取中 / 読み込み中...</td></tr> : days.map((day, index) => (
                   <tr key={day.date} className={day.status === "pending" ? "bg-amber-50/40" : ""}>
@@ -219,7 +233,7 @@ export function MonthlyAttendancePanel() {
                     <td className="p-2">{day.status === "worked" ? <Input className="w-24 font-mono" type="time" value={formatDuration(day.payableWorkMinutes).padStart(5, "0")} onChange={(event) => { const [hours, minutes] = event.target.value.split(":").map(Number); updateDay(index, (current) => ({ ...current, payableWorkMinutes: hours * 60 + minutes, manualAdjusted: true })); }} /> : "—"}</td>
                     <td className="p-2 text-center">{day.status === "worked" ? <input type="checkbox" checked={day.handwrittenCorrection} onChange={(event) => updateDay(index, (current) => ({ ...current, handwrittenCorrection: event.target.checked }))} /> : "—"}</td>
                     <td className="p-2"><Input value={day.memo} onChange={(event) => updateDay(index, (current) => ({ ...current, memo: event.target.value }))} placeholder="可选 / 任意" /></td>
-                    <td className="p-2"><Button type="button" size="sm" variant="secondary" disabled={locked || savingDate === day.date || day.status === "pending"} onClick={() => void handleSave(index)}><Save className="h-4 w-4" />保存</Button></td>
+                    <td className={`sticky right-0 z-[1] p-2 shadow-[-6px_0_10px_-8px_rgba(15,23,42,0.45)] ${day.status === "pending" ? "bg-amber-50" : "bg-white"}`}><Button className="w-full whitespace-nowrap" type="button" size="sm" variant="secondary" disabled={locked || savingDate === day.date || day.status === "pending"} onClick={() => void handleSave(index)}><Save className="h-4 w-4 shrink-0" />保存</Button></td>
                   </tr>
                 ))}
               </tbody>
