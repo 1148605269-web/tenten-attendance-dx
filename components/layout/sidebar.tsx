@@ -48,6 +48,12 @@ const navItems = [
     icon: TriangleAlert
   },
   {
+    href: "/attendance/corrections",
+    labelJa: "打刻修正",
+    labelZh: "补卡审核",
+    icon: TriangleAlert
+  },
+  {
     href: "/attendance/imported",
     labelJa: "取込記録",
     labelZh: "导入记录",

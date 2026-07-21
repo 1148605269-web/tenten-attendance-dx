@@ -131,9 +131,10 @@ export function LoginForm() {
     }
 
     if (authResult.data.session) {
-      const redirectTo =
-        new URLSearchParams(window.location.search).get("redirectTo") ??
-        "/dashboard";
+      const requested = new URLSearchParams(window.location.search).get("redirectTo");
+      const redirectTo = requested?.startsWith("/") && !requested.startsWith("//")
+        ? requested
+        : "/dashboard";
       router.push(redirectTo);
       router.refresh();
       return;

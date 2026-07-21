@@ -111,7 +111,7 @@ export function StaffScheduleScreen({ storeCode }: { storeCode: string }) {
         </div>
       </div>
 
-      <div className="mb-5">
+      <div id="today" className="mb-5 scroll-mt-4">
         <PunchPanel />
       </div>
 

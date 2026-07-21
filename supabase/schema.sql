@@ -146,4 +146,5 @@ create trigger on_auth_user_created
 -- supabase/migrations/20260721052114_replace_schedule_draft.sql
 -- supabase/migrations/20260721055300_apply_staff_attendance_snapshot.sql
 -- supabase/migrations/20260721060600_apply_missing_attendance_snapshot.sql
+-- supabase/migrations/20260721063500_review_correction_request.sql
 -- 新环境先执行本文件，再按顺序执行迁移文件；已有环境只执行尚未执行的迁移。

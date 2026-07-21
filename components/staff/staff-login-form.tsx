@@ -40,8 +40,12 @@ export function StaffLoginForm({
       if (onSuccess) {
         onSuccess(storeCode);
       } else {
+        const staffRoot = `/staff/${encodeURIComponent(storeCode)}/`;
+        const requested = new URLSearchParams(window.location.search).get("redirectTo");
         window.location.assign(
-          `/staff/${encodeURIComponent(storeCode)}/schedule`
+          requested?.startsWith(staffRoot) && !requested.startsWith("//")
+            ? requested
+            : `${staffRoot}schedule`
         );
       }
     } catch (error) {

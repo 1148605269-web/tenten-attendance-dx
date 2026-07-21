@@ -700,6 +700,21 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["correction_requests"]["Row"];
       };
+      review_correction_request_and_apply_snapshot: {
+        Args: {
+          p_request_id: string;
+          p_decision: "approved" | "rejected";
+          p_owner_effective_at?: string | null;
+          p_review_note?: string | null;
+          p_supersedes_adjustment_id?: string | null;
+          p_calculation_status?: string | null;
+          p_anomaly_codes?: string[] | null;
+          p_actual_break_minutes?: number | null;
+          p_actual_work_minutes?: number | null;
+          p_segments?: Json | null;
+        };
+        Returns: Database["public"]["Tables"]["correction_requests"]["Row"];
+      };
       record_staff_login_failure: {
         Args: { p_staff_account_id: string };
         Returns: Database["public"]["Tables"]["staff_accounts"]["Row"];
