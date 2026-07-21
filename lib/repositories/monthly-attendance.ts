@@ -18,6 +18,8 @@ type DayRow = {
   schedule_shift_id: string | null;
   anomaly_codes: string[];
   actual_break_minutes: number;
+  payable_review_status: "unreviewed" | "reviewed";
+  payable_reviewed_at: string | null;
   memo: string | null;
 };
 
@@ -27,6 +29,13 @@ type SegmentRow = {
   position: number;
   clock_in: string;
   clock_out: string;
+};
+
+type ShiftRow = {
+  id: string;
+  planned_start: string | null;
+  planned_end: string | null;
+  planned_break_minutes: number;
 };
 
 export function getMonthDates(month: string) {
@@ -52,6 +61,11 @@ export function emptyAttendanceDay(date: string): MonthlyAttendanceDay {
     anomalyCodes: [],
     scheduleShiftId: null,
     actualBreakMinutes: 0,
+    payableReviewStatus: "unreviewed",
+    payableReviewedAt: null,
+    scheduledStart: null,
+    scheduledEnd: null,
+    plannedBreakMinutes: 0,
     memo: "",
     segments: [{ position: 0, clockIn: "", clockOut: "" }]
   };
@@ -109,6 +123,7 @@ export async function fetchMonthlyAttendance(employeeUuid: string, month: string
   const dayRows = (days ?? []) as DayRow[];
   const dayIds = dayRows.map((day) => day.id);
   let segmentRows: SegmentRow[] = [];
+  let shiftRows: ShiftRow[] = [];
 
   if (dayIds.length > 0) {
     const { data, error } = await supabase
@@ -119,8 +134,20 @@ export async function fetchMonthlyAttendance(employeeUuid: string, month: string
     if (error) throw new Error(error.message);
     segmentRows = (data ?? []) as SegmentRow[];
   }
+  const shiftIds = dayRows
+    .map((day) => day.schedule_shift_id)
+    .filter((id): id is string => Boolean(id));
+  if (shiftIds.length > 0) {
+    const { data, error } = await supabase
+      .from("schedule_shifts")
+      .select("id, planned_start, planned_end, planned_break_minutes")
+      .in("id", shiftIds);
+    if (error) throw new Error(error.message);
+    shiftRows = (data ?? []) as ShiftRow[];
+  }
 
   const byDate = new Map(dayRows.map((day) => [day.work_date, day]));
+  const shiftById = new Map(shiftRows.map((shift) => [shift.id, shift]));
   return dates.map((date) => {
     const row = byDate.get(date);
     if (!row) return emptyAttendanceDay(date);
@@ -132,6 +159,7 @@ export async function fetchMonthlyAttendance(employeeUuid: string, month: string
         clockIn: segment.clock_in.slice(0, 5),
         clockOut: segment.clock_out.slice(0, 5)
       }));
+    const shift = row.schedule_shift_id ? shiftById.get(row.schedule_shift_id) : null;
 
     return {
       id: row.id,
@@ -148,6 +176,11 @@ export async function fetchMonthlyAttendance(employeeUuid: string, month: string
       anomalyCodes: row.anomaly_codes,
       scheduleShiftId: row.schedule_shift_id,
       actualBreakMinutes: row.actual_break_minutes,
+      payableReviewStatus: row.payable_review_status,
+      payableReviewedAt: row.payable_reviewed_at,
+      scheduledStart: shift?.planned_start?.slice(0, 5) ?? null,
+      scheduledEnd: shift?.planned_end?.slice(0, 5) ?? null,
+      plannedBreakMinutes: shift?.planned_break_minutes ?? 0,
       memo: row.memo ?? "",
       segments: segments.length > 0 ? segments : [{ position: 0, clockIn: "", clockOut: "" }]
     } satisfies MonthlyAttendanceDay;
@@ -175,6 +208,11 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
     normalized.status === "pending" ? "not_started" : "ready";
   const reviewStatus: NonNullable<MonthlyAttendanceDay["reviewStatus"]> =
     normalized.status === "pending" ? "unreviewed" : "reviewed";
+  const payableReviewedAt = normalized.status === "pending"
+    ? null
+    : new Date().toISOString();
+  const payableReviewStatus: NonNullable<MonthlyAttendanceDay["payableReviewStatus"]> =
+    normalized.status === "pending" ? "unreviewed" : "reviewed";
   const { data: savedDay, error: dayError } = await supabase
     .from("attendance_days")
     .upsert(
@@ -193,6 +231,10 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
         review_status: reviewStatus,
         actual_break_minutes:
           normalized.status === "worked" ? normalized.breakMinutes : 0,
+        payable_review_status: payableReviewStatus,
+        payable_reviewed_at: payableReviewedAt,
+        payable_reviewed_by_auth_user_id:
+          normalized.status === "pending" ? null : user.id,
         memo: normalized.memo || null
       },
       { onConflict: "user_id,employee_id,work_date" }
@@ -233,6 +275,8 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
     attendanceSource,
     calculationStatus,
     reviewStatus,
-    actualBreakMinutes: normalized.status === "worked" ? normalized.breakMinutes : 0
+    actualBreakMinutes: normalized.status === "worked" ? normalized.breakMinutes : 0,
+    payableReviewStatus,
+    payableReviewedAt
   };
 }

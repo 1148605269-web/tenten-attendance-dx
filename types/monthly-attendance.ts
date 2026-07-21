@@ -24,6 +24,11 @@ export type MonthlyAttendanceDay = {
   anomalyCodes?: string[];
   scheduleShiftId?: string | null;
   actualBreakMinutes?: number;
+  payableReviewStatus?: "unreviewed" | "reviewed";
+  payableReviewedAt?: string | null;
+  scheduledStart?: string | null;
+  scheduledEnd?: string | null;
+  plannedBreakMinutes?: number;
 };
 
 export type AttendanceValidationError = {

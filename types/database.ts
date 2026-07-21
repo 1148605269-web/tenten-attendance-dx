@@ -189,6 +189,9 @@ export type Database = {
           anomaly_codes: string[];
           actual_break_minutes: number;
           staff_calculated_at: string | null;
+          payable_review_status: "unreviewed" | "reviewed";
+          payable_reviewed_at: string | null;
+          payable_reviewed_by_auth_user_id: string | null;
           memo: string | null;
           created_at: string;
           updated_at: string;
@@ -211,6 +214,9 @@ export type Database = {
           anomaly_codes?: string[];
           actual_break_minutes?: number;
           staff_calculated_at?: string | null;
+          payable_review_status?: "unreviewed" | "reviewed";
+          payable_reviewed_at?: string | null;
+          payable_reviewed_by_auth_user_id?: string | null;
           memo?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -229,6 +235,9 @@ export type Database = {
           anomaly_codes?: string[];
           actual_break_minutes?: number;
           staff_calculated_at?: string | null;
+          payable_review_status?: "unreviewed" | "reviewed";
+          payable_reviewed_at?: string | null;
+          payable_reviewed_by_auth_user_id?: string | null;
           memo?: string | null;
           updated_at?: string;
         }
@@ -759,6 +768,18 @@ export type Database = {
       apply_attendance_reconciliation_batch: {
         Args: { p_entries: Json };
         Returns: Json;
+      };
+      review_payable_work_day: {
+        Args: {
+          p_attendance_day_id: string;
+          p_new_minutes: number;
+          p_reason?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["attendance_days"]["Row"];
+      };
+      confirm_normal_payable_work: {
+        Args: { p_attendance_day_ids: string[] };
+        Returns: number;
       };
     };
     Enums: Record<string, never>;

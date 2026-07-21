@@ -57,7 +57,7 @@ export async function buildPayrollDraft(month: string): Promise<PayrollMonthData
 
   const { data: dayRows, error: dayError } = await supabase
     .from("attendance_days")
-    .select("employee_id, work_date, day_status, actual_work_minutes, payable_work_minutes")
+    .select("employee_id, work_date, day_status, actual_work_minutes, payable_work_minutes, calculation_status, review_status, anomaly_codes, payable_review_status")
     .gte("work_date", dates[0])
     .lte("work_date", dates.at(-1)!);
   if (dayError) throw new Error(dayError.message);
@@ -86,6 +86,24 @@ export async function buildPayrollDraft(month: string): Promise<PayrollMonthData
     const incompleteDays = dates.length - completedDates.size;
     if (incompleteDays > 0) {
       issues.push(`${employee.name}：还有${incompleteDays}天未填写 / 未入力が${incompleteDays}日あります`);
+    }
+    const calculationPending = employeeDays.filter(
+      (row) => row.day_status !== "pending" && row.calculation_status !== "ready"
+    ).length;
+    if (calculationPending > 0) {
+      issues.push(`${employee.name}：还有${calculationPending}天打卡计算需要处理`);
+    }
+    const anomalyPending = employeeDays.filter(
+      (row) => row.anomaly_codes.length > 0 && row.review_status !== "reviewed"
+    ).length;
+    if (anomalyPending > 0) {
+      issues.push(`${employee.name}：还有${anomalyPending}天异常尚未确认`);
+    }
+    const payablePending = employeeDays.filter(
+      (row) => row.day_status !== "pending" && row.payable_review_status !== "reviewed"
+    ).length;
+    if (payablePending > 0) {
+      issues.push(`${employee.name}：还有${payablePending}天计薪工时尚未确认`);
     }
     const actualWorkMinutes = employeeDays.reduce((sum, row) => sum + row.actual_work_minutes, 0);
     const payableWorkMinutes = employeeDays.reduce((sum, row) => sum + row.payable_work_minutes, 0);
