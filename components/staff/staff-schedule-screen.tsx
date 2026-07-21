@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Loader2, RefreshCw, Wifi } from "lucide-react";
 
+import { PunchPanel } from "@/components/staff/punch-panel";
 import { StaffScheduleView } from "@/components/staff/staff-schedule-view";
 import { StaffShell } from "@/components/staff/staff-shell";
 import {
@@ -108,6 +109,10 @@ export function StaffScheduleScreen({ storeCode }: { storeCode: string }) {
           <Wifi className="h-4 w-4 text-lime-600" aria-hidden="true" />
           打卡时检查店内 WiFi
         </div>
+      </div>
+
+      <div className="mb-5">
+        <PunchPanel />
       </div>
 
       {schedule.week ? (

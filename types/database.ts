@@ -719,6 +719,19 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["schedule_weeks"]["Row"];
       };
+      apply_staff_attendance_snapshot: {
+        Args: {
+          p_staff_auth_user_id: string;
+          p_work_date: string;
+          p_latest_punch_event_id: string;
+          p_calculation_status: "not_started" | "in_progress" | "ready" | "needs_review";
+          p_anomaly_codes: string[];
+          p_actual_break_minutes: number;
+          p_actual_work_minutes: number | null;
+          p_segments: Json;
+        };
+        Returns: Database["public"]["Tables"]["attendance_days"]["Row"];
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

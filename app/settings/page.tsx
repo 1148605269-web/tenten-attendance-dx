@@ -10,6 +10,7 @@ import {
   CardTitle
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { AttendanceSettingsPanel } from "@/components/settings/attendance-settings-panel";
 
 const rules = [
   {
@@ -44,6 +45,8 @@ export default function SettingsPage() {
       title="ルール設定"
       description="勤怠チェック基準のUI / 考勤检查规则界面"
     >
+      <AttendanceSettingsPanel />
+
       <div className="grid gap-6 lg:grid-cols-3">
         {rules.map((rule) => {
           const Icon = rule.icon;
@@ -83,12 +86,12 @@ export default function SettingsPage() {
         <CardHeader>
           <CardTitle>保存設定 / 保存设置</CardTitle>
           <CardDescription>
-            第一阶段ではUIのみ。DB保存はSupabase PostgreSQL接続後に実装します。
+            店内网络设置已经保存到数据库；迟到、早退等判定值将在下一阶段接通。
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-slate-600">
-            現在は固定ルールの表示と入力フォームのみを用意しています。
+            当前下方三个判定值仍是展示输入框，暂不影响打卡计算。
           </p>
           <Button type="button" disabled>
             保存
