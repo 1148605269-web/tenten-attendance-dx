@@ -139,6 +139,7 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- 考勤录入、工资标准、工资锁定和年度报表所需的增量结构位于：
--- supabase/migrations/20260720012445_attendance_payroll.sql
--- supabase/migrations/20260720013924_harden_attendance_payroll.sql
+-- supabase/migrations/20260720013844_attendance_payroll.sql
+-- supabase/migrations/20260720013958_harden_attendance_payroll.sql
+-- supabase/migrations/20260721043412_staff_punch_scheduling.sql
 -- 新环境先执行本文件，再按顺序执行迁移文件；已有环境只执行尚未执行的迁移。

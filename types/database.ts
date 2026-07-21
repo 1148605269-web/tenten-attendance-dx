@@ -182,6 +182,13 @@ export type Database = {
           payable_work_minutes: number;
           manual_adjusted: boolean;
           handwritten_correction: boolean;
+          attendance_source: "manual" | "staff" | "mixed";
+          calculation_status: "not_started" | "in_progress" | "ready" | "needs_review";
+          review_status: "unreviewed" | "reviewed";
+          schedule_shift_id: string | null;
+          anomaly_codes: string[];
+          actual_break_minutes: number;
+          staff_calculated_at: string | null;
           memo: string | null;
           created_at: string;
           updated_at: string;
@@ -197,6 +204,13 @@ export type Database = {
           payable_work_minutes?: number;
           manual_adjusted?: boolean;
           handwritten_correction?: boolean;
+          attendance_source?: "manual" | "staff" | "mixed";
+          calculation_status?: "not_started" | "in_progress" | "ready" | "needs_review";
+          review_status?: "unreviewed" | "reviewed";
+          schedule_shift_id?: string | null;
+          anomaly_codes?: string[];
+          actual_break_minutes?: number;
+          staff_calculated_at?: string | null;
           memo?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -208,9 +222,338 @@ export type Database = {
           payable_work_minutes?: number;
           manual_adjusted?: boolean;
           handwritten_correction?: boolean;
+          attendance_source?: "manual" | "staff" | "mixed";
+          calculation_status?: "not_started" | "in_progress" | "ready" | "needs_review";
+          review_status?: "unreviewed" | "reviewed";
+          schedule_shift_id?: string | null;
+          anomaly_codes?: string[];
+          actual_break_minutes?: number;
+          staff_calculated_at?: string | null;
           memo?: string | null;
           updated_at?: string;
         }
+      >;
+      attendance_settings: TableDefinition<
+        {
+          user_id: string;
+          store_login_code: string;
+          allowed_public_ip: string | null;
+          timezone: string;
+          late_tolerance_minutes: number;
+          early_tolerance_minutes: number;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          user_id: string;
+          store_login_code: string;
+          allowed_public_ip?: string | null;
+          timezone?: string;
+          late_tolerance_minutes?: number;
+          early_tolerance_minutes?: number;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          store_login_code?: string;
+          allowed_public_ip?: string | null;
+          timezone?: string;
+          late_tolerance_minutes?: number;
+          early_tolerance_minutes?: number;
+          updated_at?: string;
+        }
+      >;
+      staff_accounts: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          auth_user_id: string | null;
+          login_alias: string | null;
+          is_active: boolean;
+          failed_login_attempts: number;
+          locked_until: string | null;
+          activated_at: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          auth_user_id?: string | null;
+          login_alias?: string | null;
+          is_active?: boolean;
+          failed_login_attempts?: number;
+          locked_until?: string | null;
+          activated_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          auth_user_id?: string | null;
+          login_alias?: string | null;
+          is_active?: boolean;
+          failed_login_attempts?: number;
+          locked_until?: string | null;
+          activated_at?: string | null;
+          updated_at?: string;
+        }
+      >;
+      staff_invites: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          token_hash: string;
+          expires_at: string;
+          used_at: string | null;
+          created_by_auth_user_id: string;
+          created_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          token_hash: string;
+          expires_at: string;
+          used_at?: string | null;
+          created_by_auth_user_id: string;
+          created_at?: string;
+        },
+        {
+          expires_at?: string;
+          used_at?: string | null;
+        }
+      >;
+      schedule_weeks: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          week_start: string;
+          revision: number;
+          status: "draft" | "published" | "superseded";
+          published_at: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          week_start: string;
+          revision: number;
+          status?: "draft" | "published" | "superseded";
+          published_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          status?: "draft" | "published" | "superseded";
+          published_at?: string | null;
+          updated_at?: string;
+        }
+      >;
+      schedule_shifts: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          schedule_week_id: string;
+          employee_id: string;
+          work_date: string;
+          planned_start: string | null;
+          planned_end: string | null;
+          planned_break_minutes: number;
+          is_day_off: boolean;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          schedule_week_id: string;
+          employee_id: string;
+          work_date: string;
+          planned_start?: string | null;
+          planned_end?: string | null;
+          planned_break_minutes?: number;
+          is_day_off?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          work_date?: string;
+          planned_start?: string | null;
+          planned_end?: string | null;
+          planned_break_minutes?: number;
+          is_day_off?: boolean;
+          updated_at?: string;
+        }
+      >;
+      employee_schedule_reads: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          schedule_week_id: string;
+          read_at: string;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          schedule_week_id: string;
+          read_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          read_at?: string;
+          updated_at?: string;
+        }
+      >;
+      punch_events: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          work_date: string;
+          event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          occurred_at: string;
+          source_ip: string;
+          request_id: string;
+          created_by_auth_user_id: string;
+          created_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          work_date: string;
+          event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          occurred_at?: string;
+          source_ip: string;
+          request_id: string;
+          created_by_auth_user_id: string;
+          created_at?: string;
+        },
+        {
+          event_type?: "clock_in" | "break_start" | "break_end" | "clock_out";
+          occurred_at?: string;
+          source_ip?: string;
+        }
+      >;
+      correction_requests: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          target_punch_event_id: string | null;
+          work_date: string;
+          requested_event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          requested_at: string;
+          reason: string;
+          status: "pending" | "approved" | "rejected";
+          owner_effective_at: string | null;
+          review_note: string | null;
+          reviewed_by_auth_user_id: string | null;
+          reviewed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          staff_account_id: string;
+          target_punch_event_id?: string | null;
+          work_date: string;
+          requested_event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          requested_at: string;
+          reason: string;
+          status?: "pending" | "approved" | "rejected";
+          owner_effective_at?: string | null;
+          review_note?: string | null;
+          reviewed_by_auth_user_id?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        },
+        {
+          reason?: string;
+          status?: "pending" | "approved" | "rejected";
+          owner_effective_at?: string | null;
+          review_note?: string | null;
+          reviewed_by_auth_user_id?: string | null;
+          reviewed_at?: string | null;
+          updated_at?: string;
+        }
+      >;
+      punch_event_adjustments: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          work_date: string;
+          original_punch_event_id: string | null;
+          correction_request_id: string | null;
+          supersedes_adjustment_id: string | null;
+          event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          effective_at: string;
+          source: "correction_approved" | "owner_manual";
+          reason: string;
+          created_by_auth_user_id: string;
+          created_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          work_date: string;
+          original_punch_event_id?: string | null;
+          correction_request_id?: string | null;
+          supersedes_adjustment_id?: string | null;
+          event_type: "clock_in" | "break_start" | "break_end" | "clock_out";
+          effective_at: string;
+          source: "correction_approved" | "owner_manual";
+          reason: string;
+          created_by_auth_user_id: string;
+          created_at?: string;
+        },
+        Record<string, never>
+      >;
+      payable_work_adjustments: TableDefinition<
+        {
+          id: string;
+          user_id: string;
+          employee_id: string;
+          attendance_day_id: string;
+          previous_minutes: number;
+          new_minutes: number;
+          reason: string;
+          created_by_auth_user_id: string;
+          created_at: string;
+        },
+        {
+          id?: string;
+          user_id: string;
+          employee_id: string;
+          attendance_day_id: string;
+          previous_minutes: number;
+          new_minutes: number;
+          reason: string;
+          created_by_auth_user_id: string;
+          created_at?: string;
+        },
+        Record<string, never>
       >;
       attendance_segments: TableDefinition<
         {
@@ -331,6 +674,31 @@ export type Database = {
       unlock_payroll_period: {
         Args: { p_period_id: string };
         Returns: undefined;
+      };
+      publish_schedule_week: {
+        Args: {
+          p_schedule_week_id: string;
+          p_expected_revision: number;
+        };
+        Returns: Database["public"]["Tables"]["schedule_weeks"]["Row"];
+      };
+      record_staff_punch: {
+        Args: {
+          p_staff_auth_user_id: string;
+          p_event_type: string;
+          p_request_id: string;
+          p_source_ip: string;
+        };
+        Returns: Database["public"]["Tables"]["punch_events"]["Row"];
+      };
+      review_correction_request: {
+        Args: {
+          p_request_id: string;
+          p_decision: "approved" | "rejected";
+          p_owner_effective_at?: string | null;
+          p_review_note?: string | null;
+        };
+        Returns: Database["public"]["Tables"]["correction_requests"]["Row"];
       };
     };
     Enums: Record<string, never>;
