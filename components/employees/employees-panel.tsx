@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus, RefreshCw, UserRoundCheck, UserRoundX } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { StaffAccessPanel } from "@/components/employees/staff-access-panel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { Table, Td, Th } from "@/components/ui/table";
@@ -280,6 +281,8 @@ export function EmployeesPanel() {
           </Table>
         </CardContent>
       </Card>
+
+      <StaffAccessPanel employees={employees} />
 
       <Card>
         <CardHeader><CardTitle>添加调薪记录 / 給与条件の変更</CardTitle></CardHeader>

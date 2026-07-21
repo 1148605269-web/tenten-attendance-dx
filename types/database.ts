@@ -700,6 +700,17 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["correction_requests"]["Row"];
       };
+      record_staff_login_failure: {
+        Args: { p_staff_account_id: string };
+        Returns: Database["public"]["Tables"]["staff_accounts"]["Row"];
+      };
+      clear_staff_login_failures: {
+        Args: {
+          p_staff_account_id: string;
+          p_auth_user_id: string;
+        };
+        Returns: Database["public"]["Tables"]["staff_accounts"]["Row"];
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

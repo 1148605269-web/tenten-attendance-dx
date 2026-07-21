@@ -8,7 +8,10 @@ const protectedPaths = [
   "/upload",
   "/attendance",
   "/employees",
-  "/settings"
+  "/settings",
+  "/schedule",
+  "/payroll",
+  "/reports"
 ];
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -18,6 +21,23 @@ function isProtectedPath(pathname: string) {
   return protectedPaths.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`)
   );
+}
+
+function isPublicStaffPath(pathname: string) {
+  if (pathname === "/staff" || pathname === "/staff/") return true;
+  const segments = pathname.split("/").filter(Boolean);
+  return segments.length === 2 || (segments.length === 3 && segments[2] === "activate");
+}
+
+function isProtectedStaffPath(pathname: string) {
+  return pathname.startsWith("/staff/") && !isPublicStaffPath(pathname);
+}
+
+function staffHomePath(user: { app_metadata: Record<string, unknown> }) {
+  const storeCode = user.app_metadata.store_code;
+  return typeof storeCode === "string" && storeCode
+    ? `/staff/${encodeURIComponent(storeCode)}`
+    : "/staff";
 }
 
 export async function middleware(request: NextRequest) {
@@ -51,6 +71,7 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+  const isStaffUser = user?.app_metadata.account_type === "staff";
 
   if (!user && isProtectedPath(pathname)) {
     const redirectUrl = request.nextUrl.clone();
@@ -59,9 +80,26 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
+  if (!user && isProtectedStaffPath(pathname)) {
+    const redirectUrl = request.nextUrl.clone();
+    const segments = pathname.split("/").filter(Boolean);
+    redirectUrl.pathname = segments[1]
+      ? `/staff/${encodeURIComponent(segments[1])}`
+      : "/staff";
+    redirectUrl.searchParams.set("redirectTo", pathname);
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (user && isStaffUser && isProtectedPath(pathname)) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = staffHomePath(user);
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
   if (user && pathname === "/login") {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    redirectUrl.pathname = isStaffUser ? staffHomePath(user) : "/dashboard";
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
