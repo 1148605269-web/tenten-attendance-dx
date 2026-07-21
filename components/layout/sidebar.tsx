@@ -35,6 +35,12 @@ const navItems = [
     icon: CalendarDays
   },
   {
+    href: "/schedule",
+    labelJa: "週間シフト",
+    labelZh: "每周排班",
+    icon: CalendarDays
+  },
+  {
     href: "/attendance/imported",
     labelJa: "取込記録",
     labelZh: "导入记录",

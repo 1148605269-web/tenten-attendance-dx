@@ -711,6 +711,14 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["staff_accounts"]["Row"];
       };
+      replace_schedule_draft: {
+        Args: {
+          p_schedule_week_id: string;
+          p_expected_revision: number;
+          p_shifts: Json;
+        };
+        Returns: Database["public"]["Tables"]["schedule_weeks"]["Row"];
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
