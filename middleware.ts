@@ -36,7 +36,7 @@ function isProtectedStaffPath(pathname: string) {
 function staffHomePath(user: { app_metadata: Record<string, unknown> }) {
   const storeCode = user.app_metadata.store_code;
   return typeof storeCode === "string" && storeCode
-    ? `/staff/${encodeURIComponent(storeCode)}`
+    ? `/staff/${encodeURIComponent(storeCode)}/schedule`
     : "/staff";
 }
 
@@ -72,6 +72,8 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const isStaffUser = user?.app_metadata.account_type === "staff";
+  const staffPathSegments = pathname.split("/").filter(Boolean);
+  const authenticatedStoreCode = user?.app_metadata.store_code;
 
   if (!user && isProtectedPath(pathname)) {
     const redirectUrl = request.nextUrl.clone();
@@ -91,6 +93,32 @@ export async function middleware(request: NextRequest) {
   }
 
   if (user && isStaffUser && isProtectedPath(pathname)) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = staffHomePath(user);
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (
+    user &&
+    isStaffUser &&
+    staffPathSegments[0] === "staff" &&
+    staffPathSegments[1] &&
+    typeof authenticatedStoreCode === "string" &&
+    staffPathSegments[1].toLowerCase() !== authenticatedStoreCode.toLowerCase()
+  ) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = staffHomePath(user);
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (
+    user &&
+    isStaffUser &&
+    staffPathSegments.length === 2 &&
+    pathname.startsWith("/staff/")
+  ) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = staffHomePath(user);
     redirectUrl.search = "";
