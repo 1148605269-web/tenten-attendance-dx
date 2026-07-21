@@ -18,6 +18,12 @@ export type MonthlyAttendanceDay = {
   handwrittenCorrection: boolean;
   memo: string;
   segments: AttendanceSegment[];
+  attendanceSource?: "manual" | "staff" | "mixed";
+  calculationStatus?: "not_started" | "in_progress" | "ready" | "needs_review";
+  reviewStatus?: "unreviewed" | "reviewed";
+  anomalyCodes?: string[];
+  scheduleShiftId?: string | null;
+  actualBreakMinutes?: number;
 };
 
 export type AttendanceValidationError = {

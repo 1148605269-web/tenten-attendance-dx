@@ -15,6 +15,7 @@ type PasswordFieldProps = {
   onChange: (value: string) => void;
   isVisible: boolean;
   onToggleVisible: () => void;
+  autoComplete: "current-password" | "new-password";
 };
 
 function PasswordField({
@@ -23,7 +24,8 @@ function PasswordField({
   value,
   onChange,
   isVisible,
-  onToggleVisible
+  onToggleVisible,
+  autoComplete
 }: PasswordFieldProps) {
   return (
     <label className="block" htmlFor={id}>
@@ -39,6 +41,7 @@ function PasswordField({
           onChange={(event) => onChange(event.target.value)}
           placeholder="8文字以上 / 至少8位"
           minLength={8}
+          autoComplete={autoComplete}
           required
           className="pr-11"
         />
@@ -153,6 +156,7 @@ export function LoginForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="owner@tiantian-fruits.jp"
+          autoComplete="email"
           required
         />
       </label>
@@ -164,6 +168,7 @@ export function LoginForm() {
         onChange={setPassword}
         isVisible={isPasswordVisible}
         onToggleVisible={() => setIsPasswordVisible((current) => !current)}
+        autoComplete={mode === "login" ? "current-password" : "new-password"}
       />
 
       {mode === "signup" ? (
@@ -176,6 +181,7 @@ export function LoginForm() {
           onToggleVisible={() =>
             setIsConfirmPasswordVisible((current) => !current)
           }
+          autoComplete="new-password"
         />
       ) : null}
 

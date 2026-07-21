@@ -10,7 +10,8 @@ import {
   CalendarDays,
   Citrus,
   FileSpreadsheet,
-  JapaneseYen
+  JapaneseYen,
+  TriangleAlert
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -39,6 +40,12 @@ const navItems = [
     labelJa: "週間シフト",
     labelZh: "每周排班",
     icon: CalendarDays
+  },
+  {
+    href: "/attendance/anomalies",
+    labelJa: "異常確認",
+    labelZh: "异常复核",
+    icon: TriangleAlert
   },
   {
     href: "/attendance/imported",

@@ -732,6 +732,19 @@ export type Database = {
         };
         Returns: Database["public"]["Tables"]["attendance_days"]["Row"];
       };
+      apply_missing_attendance_snapshot: {
+        Args: {
+          p_staff_auth_user_id: string;
+          p_work_date: string;
+          p_schedule_shift_id: string;
+          p_anomaly_codes: string[];
+        };
+        Returns: Database["public"]["Tables"]["attendance_days"]["Row"];
+      };
+      apply_attendance_reconciliation_batch: {
+        Args: { p_entries: Json };
+        Returns: Json;
+      };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

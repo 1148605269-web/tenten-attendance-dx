@@ -12,6 +12,12 @@ type DayRow = {
   payable_work_minutes: number;
   manual_adjusted: boolean;
   handwritten_correction: boolean;
+  attendance_source: "manual" | "staff" | "mixed";
+  calculation_status: "not_started" | "in_progress" | "ready" | "needs_review";
+  review_status: "unreviewed" | "reviewed";
+  schedule_shift_id: string | null;
+  anomaly_codes: string[];
+  actual_break_minutes: number;
   memo: string | null;
 };
 
@@ -40,6 +46,12 @@ export function emptyAttendanceDay(date: string): MonthlyAttendanceDay {
     payableWorkMinutes: 0,
     manualAdjusted: false,
     handwrittenCorrection: false,
+    attendanceSource: "manual",
+    calculationStatus: "not_started",
+    reviewStatus: "unreviewed",
+    anomalyCodes: [],
+    scheduleShiftId: null,
+    actualBreakMinutes: 0,
     memo: "",
     segments: [{ position: 0, clockIn: "", clockOut: "" }]
   };
@@ -130,6 +142,12 @@ export async function fetchMonthlyAttendance(employeeUuid: string, month: string
       payableWorkMinutes: row.payable_work_minutes,
       manualAdjusted: row.manual_adjusted,
       handwrittenCorrection: row.handwritten_correction,
+      attendanceSource: row.attendance_source,
+      calculationStatus: row.calculation_status,
+      reviewStatus: row.review_status,
+      anomalyCodes: row.anomaly_codes,
+      scheduleShiftId: row.schedule_shift_id,
+      actualBreakMinutes: row.actual_break_minutes,
       memo: row.memo ?? "",
       segments: segments.length > 0 ? segments : [{ position: 0, clockIn: "", clockOut: "" }]
     } satisfies MonthlyAttendanceDay;
@@ -149,6 +167,14 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
   if (errors.length > 0) throw new Error(errors[0].message);
 
   const { supabase, user } = await getAuthenticatedContext();
+  const attendanceSource: NonNullable<MonthlyAttendanceDay["attendanceSource"]> =
+    normalized.attendanceSource === "staff" || normalized.attendanceSource === "mixed"
+      ? "mixed"
+      : "manual";
+  const calculationStatus: NonNullable<MonthlyAttendanceDay["calculationStatus"]> =
+    normalized.status === "pending" ? "not_started" : "ready";
+  const reviewStatus: NonNullable<MonthlyAttendanceDay["reviewStatus"]> =
+    normalized.status === "pending" ? "unreviewed" : "reviewed";
   const { data: savedDay, error: dayError } = await supabase
     .from("attendance_days")
     .upsert(
@@ -162,6 +188,11 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
         payable_work_minutes: normalized.payableWorkMinutes,
         manual_adjusted: normalized.manualAdjusted,
         handwritten_correction: normalized.handwrittenCorrection,
+        attendance_source: attendanceSource,
+        calculation_status: calculationStatus,
+        review_status: reviewStatus,
+        actual_break_minutes:
+          normalized.status === "worked" ? normalized.breakMinutes : 0,
         memo: normalized.memo || null
       },
       { onConflict: "user_id,employee_id,work_date" }
@@ -196,5 +227,12 @@ export async function saveAttendanceDay(employeeUuid: string, day: MonthlyAttend
   const { error: deleteError } = await deleteQuery;
   if (deleteError) throw new Error(deleteError.message);
 
-  return { ...normalized, id: savedDay.id };
+  return {
+    ...normalized,
+    id: savedDay.id,
+    attendanceSource,
+    calculationStatus,
+    reviewStatus,
+    actualBreakMinutes: normalized.status === "worked" ? normalized.breakMinutes : 0
+  };
 }

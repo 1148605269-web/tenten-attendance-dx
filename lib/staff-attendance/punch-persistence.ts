@@ -113,7 +113,7 @@ export async function loadStaffPunchContext(
   };
 }
 
-async function saveSnapshot(authUserId: string, snapshot: StaffPunchSnapshot) {
+export async function saveStaffPunchSnapshot(authUserId: string, snapshot: StaffPunchSnapshot) {
   const admin = getSupabaseAdmin();
   const segments: Json = snapshot.workSegments.map((segment) => ({
     clock_in: segment.start,
@@ -151,7 +151,7 @@ export function createStaffPunchPersistence(
       return loadStaffPunchContext(authUserId, event.workDate);
     },
     saveSnapshot(snapshot) {
-      return saveSnapshot(authUserId, snapshot);
+      return saveStaffPunchSnapshot(authUserId, snapshot);
     }
   };
 }
@@ -181,7 +181,7 @@ export async function recalculateCurrentPunchSnapshot(authUserId: string) {
   const context = await loadStaffPunchContext(authUserId);
   if (context.events.length === 0) return null;
   const snapshot = buildStaffPunchSnapshot(context);
-  await saveSnapshot(authUserId, snapshot);
+  await saveStaffPunchSnapshot(authUserId, snapshot);
   return snapshot;
 }
 
