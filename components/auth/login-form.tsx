@@ -109,6 +109,36 @@ export function LoginForm() {
     }
 
     setIsSubmitting(true);
+    if (mode === "signup") {
+      try {
+        const checkResponse = await fetch("/api/auth/password-check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password })
+        });
+        const checkResult = (await checkResponse.json()) as {
+          compromised?: boolean;
+          error?: string;
+        };
+        if (!checkResponse.ok) {
+          setMessage(checkResult.error || "密码安全检查失败，请稍后重试");
+          setIsSubmitting(false);
+          return;
+        }
+        if (checkResult.compromised) {
+          setMessage(
+            "这个密码曾出现在已知数据泄露中，请换一个未使用过的密码 / 漏えい済みのパスワードは使用できません"
+          );
+          setIsSubmitting(false);
+          return;
+        }
+      } catch {
+        setMessage("暂时无法完成密码安全检查，请稍后重试");
+        setIsSubmitting(false);
+        return;
+      }
+    }
+
     const supabase = createClient();
     const authResult =
       mode === "login"

@@ -1,7 +1,6 @@
 import {
   CheckCircle2,
   Citrus,
-  Database,
   FileSpreadsheet,
   ShieldCheck,
   UsersRound
@@ -13,23 +12,23 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export default function LoginPage() {
   const featureItems = [
     {
-      label: "CSV / Excel対応",
-      detail: "CSV、xlsx、xls形式",
-      icon: FileSpreadsheet
+      label: "每周排班 / 週間シフト",
+      detail: "拖动时间块，发布后员工可查看",
+      icon: UsersRound
     },
     {
-      label: "自動異常判定",
-      detail: "遅刻・欠勤・休憩不足",
+      label: "员工手机打卡 / スマホ打刻",
+      detail: "店内 WiFi、迟到早退和漏卡提醒",
       icon: CheckCircle2
     },
     {
-      label: "Supabase DB保存",
-      detail: "データを安全に保存・管理",
-      icon: Database
+      label: "工资与 Excel / 給与・Excel",
+      detail: "实际工时、计薪确认和年度汇总",
+      icon: FileSpreadsheet
     },
     {
-      label: "ユーザー別データ管理",
-      detail: "RLSでデータを分離",
+      label: "安全保存 / 安全な保存",
+      detail: "账号隔离、泄露密码检查和审计记录",
       icon: ShieldCheck
     }
   ];
@@ -53,14 +52,14 @@ export default function LoginPage() {
 
             <div className="mt-16 max-w-2xl">
               <p className="text-sm font-semibold text-emerald-100">
-                勤怠CSVチェックSaaS / 考勤CSV检查系统
+                小型门店排班・打卡・计薪 / シフト・打刻・給与
               </p>
               <h1 className="mt-3 text-3xl font-semibold tracking-normal text-white md:text-5xl">
                 天天鲜果 勤怠チェックDX
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-emerald-50/80">
-                小型飲食店の勤怠CSV / Excelを確認し、遅刻・欠勤・休憩不足・
-                長時間勤務を見える化するための管理画面です。
+                老板每周排班，员工在店内用手机打卡；系统自动整理实际工时、
+                异常与工资数据，最终计薪工时仍由老板确认。
               </p>
             </div>
 
@@ -93,7 +92,7 @@ export default function LoginPage() {
 
           <div className="relative z-10 flex items-center gap-3 text-xs text-emerald-50/65">
             <UsersRound className="h-4 w-4" aria-hidden="true" />
-            <span>個人学習・ポートフォリオ用途 / 面接展示用</span>
+            <span>老板专用管理账号 / オーナー管理アカウント</span>
           </div>
         </section>
 
@@ -109,7 +108,7 @@ export default function LoginPage() {
               <CardHeader className="px-6 py-5">
                 <CardTitle className="text-lg">ログイン / 登录</CardTitle>
                 <p className="mt-1 text-sm leading-6 text-slate-500">
-                  Supabase Auth のメール・パスワード認証を使用します。
+                  使用老板邮箱和密码；新注册密码会检查是否曾经泄露。
                 </p>
               </CardHeader>
               <CardContent className="p-6">
